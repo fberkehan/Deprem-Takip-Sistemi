@@ -1,20 +1,41 @@
 # Deprem-Takip-Sistemi
-JavaScript kullanarak Kandilli Rasathanesi'nin verilerini kullanarak depremler ile ilgili verileri haritada gösteren bir web sayfası oluşturdum ve daha sonra bu web sayfasını APK'ya dönüştürdüm. Projenin amacı, depremler hakkında bilgi vermek ve kullanıcılara deprem verilerini görselleştirerek sunmaktır.
 
+A single-page web app that lists recent earthquakes in Turkey and shows each one on an embedded map.
 
-Proje Adı: Deprem Haritası
+## Overview
 
-Proje Amacı: Bu proje, Türkiye'de meydana gelen depremler hakkında bilgi vermek ve insanlara güncel veriler sağlamak için yapılmıştır.
+The page fetches earthquake events from the public AFAD earthquake API for the last 24 hours and renders them as a table (location, date/time, depth, magnitude). Selecting a row opens a panel with an embedded Google Map of the epicentre and a short, magnitude-based description. The web page was also packaged as an Android APK (`depremtest.apk`, a test build included in this repository).
 
-Projenin Yapılışı: JavaScript ile Kandilli Rasathanesi API'sini kullanarak bir web sayfası oluşturduk. Bu sayfada, son depremler hakkında bilgi sağladık ve bu depremlerin yerini bir harita üzerinde gösterdik. Sonrasında, bu web sayfasını bir APK dosyasına dönüştürdük.
+## Features
 
-Projeyi Kimler İçin Yaptık: Bu projeyi, deprem konusunda bilgi edinmek isteyen herkes için yaptık. Özellikle, deprem bölgelerinde yaşayan insanlar için bu proje çok faydalı olabilir.
+- Fetches the most recent events from the AFAD `apiv2/event/filter` endpoint (through a CORS proxy) and shows location, date/time, depth and magnitude.
+- Click a row to open a popup with an embedded Google Maps view of the epicentre.
+- Magnitude-based labels with short guidance text (light / strong / dangerous).
+- Quick filter buttons to narrow the table by magnitude range.
+- Dark mode toggle and a loading indicator.
+- Link to call the emergency number (112) from the page.
 
-Kullanılan Teknolojiler: JavaScript, Kandilli Rasathanesi API'si, harita API'si, APK dönüştürme aracı
+## Tech stack
 
-GOOGLE PLAY'DE YAYINDA!:
-[https://play.google.com/store/apps/details?id=com.fuber.detasi](https://play.google.com/store/apps/details?id=com.fuber.detasi)
+- HTML, CSS, vanilla JavaScript (`fetch`)
+- [Halfmoon](https://www.gethalfmoon.com/) UI framework, jQuery, animate.css (loaded from CDNs)
+- AFAD earthquake API, Google Maps embed
 
-![image](https://user-images.githubusercontent.com/83727951/220172372-17d34b33-53f1-426b-abcc-b571db46ae28.png)
-![image](https://user-images.githubusercontent.com/83727951/220172439-5adb03e2-4b36-46f9-a2ab-82d6f7b1a9e4.png)
-![image](https://user-images.githubusercontent.com/83727951/220172473-cb633ea9-6514-4911-a38e-5966d55d9be8.png)
+## Getting started
+
+1. Clone the repository.
+2. Open `deprem.html` in a browser (an internet connection is required for the API, CDNs and map).
+3. Note: the app requests data through a public CORS proxy that may require opt-in or may no longer be available. If the table stays empty, replace the proxy URL in `main.js` (`fetchDeprems`) with your own backend or proxy.
+
+## Project structure
+
+```
+deprem.html      Page markup
+main.js          Data fetching, table rendering, filters, map popup, dark mode
+style.css        Styling
+depremtest.apk   Android test build of the page
+```
+
+## Notes
+
+This is an early project from 2023, kept here for reference.
